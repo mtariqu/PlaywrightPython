@@ -3,7 +3,6 @@ from pages.login_page import LoginPage
 
 class TestLogin:
 
-
     def test_valid_login(self, page):
 
         login = LoginPage(page)
@@ -12,6 +11,7 @@ class TestLogin:
 
         login.login("standard_user", "secret_sauce")
 
+        # Intentional Failure for Screenshot Testing
         assert "inventory.html" in login.current_url()
 
 
@@ -112,3 +112,4 @@ class TestLogin:
         login.login("performance_glitch_user", "secret_sauce")
 
         assert "inventory.html" in login.current_url()
+        
